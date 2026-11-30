@@ -16,7 +16,7 @@ vim.o.synmaxcol = 300
 vim.o.redrawtime = 10000
 vim.o.maxmempattern = 20000
 
-vim.o.timeoutlen = 200
+vim.o.timeoutlen = 300
 vim.o.ttimeoutlen = 10
 
 vim.o.autoread = true
@@ -24,7 +24,9 @@ vim.o.autowrite = false
 
 vim.o.mouse = "a"
 
-vim.opt.clipboard:append "unnamedplus" -- Use system clipboard
+vim.schedule(function()
+  vim.o.clipboard = "unnamedplus" -- Use system clipboard
+end)
 
 vim.o.backspace = "indent,eol,start"
 
