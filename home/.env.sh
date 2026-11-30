@@ -33,7 +33,7 @@ export LF_CONFIG_HOME="$XDG_CONFIG_HOME"
 
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 
-export PRETTIERD_DEFAULT_CONFIG="$XDG_CONFIG_HOME/nvim/utils/prettierrc.json"
+export PRETTIERD_DEFAULT_CONFIG="$XDG_CONFIG_HOME/prettier/prettierrc.json"
 
 export ESLINT_DEFAULT_CONFIG="$XDG_CONFIG_HOME/eslint/eslintrc.js"
 
