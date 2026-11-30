@@ -38,12 +38,21 @@ vim.diagnostic.config {
   virtual_text = virt_text,
   virtual_lines = false,
   float = {
-    source = true,
+    source = "if_many",
     border = "rounded",
   },
   signs = signs,
   update_in_insert = false,
   severity_sort = true,
+  jump = {
+      on_jump = function(_, bufnr)
+        vim.diagnostic.open_float {
+          bufnr = bufnr,
+          scope = 'cursor',
+          focus = false,
+        }
+      end,
+    },
 }
 
 M.toggle_virtual = function()
