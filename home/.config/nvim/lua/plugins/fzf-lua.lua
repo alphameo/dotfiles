@@ -80,8 +80,11 @@ return {
 
     map("n", "<leader>ff", fzf.files, { desc = "Find Files" })
     map("n", "<leader>fg", fzf.live_grep, { desc = "Find by Grep" })
+    map("n", "<leader>fG", fzf.lgrep_curbuf, { desc = "Find by Grep in Buffer" })
+    map("n", "<leader>/", fzf.blines, { desc = "Find Fuzzily in Buffer" })
     map("n", "<leader>fw", fzf.grep_cword, { desc = "Find Words" })
     map("n", "<leader>fr", fzf.oldfiles, { desc = "Find Recent Files" })
+    map("n", "<leader>fR", fzf.resume, { desc = "Resume Last Find" })
 
     map("n", "<leader>fm", fzf.marks, { desc = "Find Marks" })
     map("n", "<leader>fb", fzf.buffers, { desc = "Find Buffers" })
