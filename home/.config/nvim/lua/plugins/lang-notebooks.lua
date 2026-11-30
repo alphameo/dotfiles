@@ -118,13 +118,6 @@ local function run_converter(cmd, target_ext)
   end)
 end
 
-local font_flags = {
-  mono = "--mono-font",
-  sans = "--sans-font",
-  main = "--font",
-  no = "--no-fonts",
-}
-
 local function ipynb2fmt(fmt, extension, args)
   local buf_name = vim.api.nvim_buf_get_name(0)
   local cmd = { "jupyter", "nbconvert", "--to", fmt }
