@@ -1,6 +1,10 @@
 local map = vim.keymap.set
 local cmd = vim.api.nvim_create_user_command
 
+cmd("Pack", function()
+  vim.pack.update(nil, { offline = true })
+end, { desc = "vim.pack.update" })
+
 cmd("PackUpdate", function()
   vim.pack.update()
 end, { desc = "vim.pack.update" })
