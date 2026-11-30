@@ -125,52 +125,6 @@ local font_flags = {
   no = "--no-fonts",
 }
 
--- Default configuration for custom PDF conversion
-local default_converter_fonts = {
-  font = "Noto Serif",
-  sans = "Noto Sans",
-  mono = "DejaVu Sans Mono",
-}
-
-local function ipynb2pdf(opts)
-  local buf_name = vim.api.nvim_buf_get_name(0)
-  local script_path = vim.fn.expand "~/.config/nvim/utils/ipynb2pdf"
-
-  if vim.fn.executable(script_path) ~= 1 then
-    vim.notify("Script not found or not executable: " .. script_path, vim.log.levels.ERROR)
-    return
-  end
-
-  local cmd = { script_path, buf_name }
-  local user_args = vim.split(opts.args, "%s+", { trimempty = true })
-  local skip_defaults = false
-
-  for _, arg in ipairs(user_args) do
-    if arg == font_flags.no then
-      skip_defaults = true
-    else
-      table.insert(cmd, arg)
-    end
-  end
-
-  if not skip_defaults then
-    if default_converter_fonts.font and not vim.tbl_contains(cmd, font_flags.main) then
-      table.insert(cmd, "--font")
-      table.insert(cmd, default_converter_fonts.font)
-    end
-    if default_converter_fonts.sans and not vim.tbl_contains(cmd, font_flags.sans) then
-      table.insert(cmd, "--sans-font")
-      table.insert(cmd, default_converter_fonts.sans)
-    end
-    if default_converter_fonts.mono and not vim.tbl_contains(cmd, font_flags.mono) then
-      table.insert(cmd, "--mono-font")
-      table.insert(cmd, default_converter_fonts.mono)
-    end
-  end
-
-  run_converter(cmd, ".pdf")
-end
-
 local function ipynb2fmt(fmt, extension, args)
   local buf_name = vim.api.nvim_buf_get_name(0)
   local cmd = { "jupyter", "nbconvert", "--to", fmt }
@@ -212,27 +166,13 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown" },
   callback = function()
-    -- vim.api.nvim_create_user_command("Ipynb2Pdf", function(opts)
-    --   ipynb2pdf(opts)
-    -- end, {
-    --   nargs = "*",
-    --   desc = "Convert Jupyter Notebook to PDF using custom ipynb2pdf script",
-    --   complete = function()
-    --     return { font_flags.main, font_flags.sans, font_flags.mono, font_flags.no }
-    --   end,
-    -- })
-
-    local std_converts = {
-      Ipynb2Html = { fmt = "html", ext = ".html" },
-      Ipynb2Tex = { fmt = "latex", ext = ".tex" },
-    }
     vim.api.nvim_create_user_command("Ipynb2Pdf", function()
       ipynb2fmt("webpdf", ".pdf", { "--allow-chromium-download" })
     end, {
       desc = "Convert Jupyter Notebook to PDF via nbconvert",
     })
     vim.api.nvim_create_user_command("Ipynb2Html", function()
-      ipynb2fmt("webpdf", ".pdf")
+      ipynb2fmt("webpdf", ".html")
     end, {
       desc = "Convert Jupyter Notebook to HTML via nbconvert",
     })
