@@ -78,7 +78,7 @@ return {
 
     lint.linters["markdownlint-cli2"].args = {
       "--config",
-      os.getenv "MARKDOWNLINT_DEFAULTCONFIG",
+      os.getenv "MARKDOWNLINT_CLI2_DEFAULT_CONFIG",
     }
 
     table.insert(lint.linters.golangcilint.args, #lint.linters.golangcilint.args, "--allow-parallel-runners")

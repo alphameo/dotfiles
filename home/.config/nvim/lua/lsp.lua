@@ -178,9 +178,10 @@ local java_init_cfg = {
         enabled = true,
         settings = {
           -- url = "https://github.com/google/styleguide/blob/gh-pages/intellij-java-google-style.xml",
-          -- path = "$HOME/.config/nvim//utility/styles/intellij-java-google-style.xml",
+          -- path = "$HOME/.config/java/intellij-java-google-style.xml",
           -- url = "https://github.com/google/styleguide/blob/gh-pages/eclipse-java-google-style.xml",
-          path = "$HOME/.config/nvim/utility/styles/eclipse-java-google-style.xml",
+          -- path = "$HOME/.config/java/eclipse-java-google-style.xml",
+          path = "$JAVA_STYLE_DEFAULT_CONFIG",
           profile = "GoogleStyle",
         },
       },

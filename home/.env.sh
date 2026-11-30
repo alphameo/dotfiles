@@ -35,9 +35,11 @@ export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 
 export PRETTIERD_DEFAULT_CONFIG="$XDG_CONFIG_HOME/nvim/utils/prettierrc.json"
 
-export ESLINT_DEFAULT_CONFIG="$XDG_CONFIG_HOME/nvim/utils/eslintrc.js"
+export ESLINT_DEFAULT_CONFIG="$XDG_CONFIG_HOME/eslint/eslintrc.js"
 
-export MARKDOWNLINT_DEFAULTCONFIG="$XDG_CONFIG_HOME/nvim/utils/markdown-lint-cli2.yaml"
+export MARKDOWNLINT_CLI2_DEFAULT_CONFIG="$XDG_CONFIG_HOME/markdown-lint-cli2/markdown-lint-cli2.yaml"
+
+export JAVA_STYLE_DEFAULT_CONFIG="$XDG_CONFIG_HOME/java/eclipse-java-google-style.xml"
 
 export GNUPGHOME="$XDG_CONFIG_HOME/gnupg"
 export GPG_TTY="$(tty)"
