@@ -80,12 +80,10 @@ return {
 
     map("n", "<leader>ff", fzf.files, { desc = "Find Files" })
 
-    map("n", "<leader>fg", fzf.live_grep, { desc = "Find by Grep" })
-    map("n", "<leader>fz", fzf.grep_project, { desc = "Find Fuzzily" })
+    map("n", "<leader>fg", fzf.live_grep, { desc = "Find" })
     map("n", "<leader>fw", fzf.grep_cword, { desc = "Find Words" })
 
-    map("n", "<leader>fG", fzf.lgrep_curbuf, { desc = "Find by Grep in Buffer" })
-    map("n", "<leader>fZ", fzf.blines, { desc = "Find Fuzzily in Buffer" })
+    map("n", "<leader>/", fzf.lgrep_curbuf, { desc = "Find in Buffer" })
 
     map("n", "<leader>fr", fzf.oldfiles, { desc = "Find Recent Files" })
     map("n", "<leader>fR", fzf.resume, { desc = "Resume Last Find" })
@@ -100,7 +98,6 @@ return {
     map("n", "<leader>fD", fzf.diagnostics_workspace, { silent = true, desc = "Find in workspace Diagnostics" })
 
     map("n", "<leader>fh", fzf.git_hunks, { desc = "Find Git Hunks" })
-    map("n", "<leader>fH", fzf.git_status, { desc = "Find Git Status" })
 
     map("n", "<leader>.c", fzf.colorschemes, { desc = "Choose Colorscheme" })
     map("n", "<leader>.K", fzf.keymaps, { desc = "Inspect Keymapping" })
