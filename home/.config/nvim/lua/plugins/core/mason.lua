@@ -52,7 +52,6 @@ return {
           "golangci-lint", -- lint
           "gomodifytags", -- for gopher.nvim
           "gotests", -- for gopher.nvim
-          "iferr", -- for gopher.nvim
           "impl", -- for gopher.nvim
 
           -- LUA
