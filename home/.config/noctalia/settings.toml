@@ -235,7 +235,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
 colorize_icons = false
 
 [osd]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 border = true
 enabled = true
 orientation = "horizontal"
@@ -329,7 +329,7 @@ screen_time_colorize_icons = false
     variant = "destructive"
 
     [shell.shadow]
-    alpha = 0.54999998770654202
+    alpha = 0.549999987706542
 
     [shell.window_switcher]
     colorize_icons = false
