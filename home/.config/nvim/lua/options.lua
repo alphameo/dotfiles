@@ -32,6 +32,9 @@ vim.o.backspace = "indent,eol,start"
 
 vim.o.encoding = "utf-8"
 
+-- list of candidates for encoding detection
+vim.o.fileencodings = "cp1251," .. vim.o.fileencodings
+
 vim.o.errorbells = false
 
 vim.o.confirm = true
