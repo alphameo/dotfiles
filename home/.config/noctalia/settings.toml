@@ -2,6 +2,10 @@ config_version = 20
 
 [audio]
 colorize_icons = false
+enable_power_sounds = false
+enable_screenshot_sounds = false
+enable_sounds = true
+enable_volume_sounds = false
 
 [bar.default]
 auto_hide = false
