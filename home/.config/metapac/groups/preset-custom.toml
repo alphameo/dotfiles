@@ -15,7 +15,7 @@ packages = [
   "rofimoji",
   "xdotool",
 
-  "rofi-wayland",
+  "rofi",
   "rofi-power-menu",
   "rofi-bluetooth-git",
   "networkmanager-dmenu-git",

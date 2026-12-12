@@ -7,7 +7,6 @@ packages = [
     "firewalld",
     "linux",
     "linux-firmware",
-    "man-db",
     "ncdu",
     "pkgfile",
     "smartmontools",

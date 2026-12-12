@@ -82,7 +82,7 @@ packages = [
   "fd",
   "bat",
   "less",
-  "man",
+  "man-db",
   "tldr",
   "tree",
   "tmux",

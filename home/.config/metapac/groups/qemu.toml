@@ -19,7 +19,7 @@ packages = [
   "virt-manager",
   "libvirt",
   "dnsmasq",
-  "iptables-nft",
+  "iptables",
   "edk2-ovmf",
   "swtpm",
   "virt-viewer",
