@@ -183,7 +183,7 @@ packages = [
 
   # DB
   "postgresql",
-  # "lazysql",
+  "lazysql",
   "rainfrog",
 
   # Go
@@ -202,11 +202,11 @@ packages = [
   "python-playwright",
 
   # Java
-  # "jdk-openjdk",
-  # "openjdk-doc",
-  # "openjdk-src",
-  # "maven",
-  # "gradle",
+  "jdk-openjdk",
+  "openjdk-doc",
+  "openjdk-src",
+  "maven",
+  "gradle",
 
   # C#, .NET
   # "dotnet-runtime",

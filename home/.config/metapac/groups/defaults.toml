@@ -19,6 +19,7 @@ packages = [
 
   "udisks2",
   "util-linux",
+  "dmidecode",
 
   "zip",
   "tar",
