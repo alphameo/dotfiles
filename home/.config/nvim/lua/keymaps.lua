@@ -156,7 +156,7 @@ vim.keymap.set("n", "<leader>.K", function()
 end, { desc = "Inspect Keymapping" })
 
 -- Other Features
-vim.keymap.set("n", "<leader>e", ":Lexplore<CR>", { silent = true, desc = "File Tree" })
+-- map("n", "<leader>e", ":Lexplore<CR>", { silent = true, desc = "File Tree" }) -- enable if not using external explorer
 map("n", "<leader>E", ":Explore<CR>", { silent = true, desc = "Explorer" })
 
 map({ "n", "v" }, "<Space>", "<Nop>", { silent = true }) -- disable the spacebar key's default behavior
