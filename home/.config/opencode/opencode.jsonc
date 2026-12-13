@@ -1,23 +1,33 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/big-pickle",
+  // "model": "opencode/big-pickle",
+  "model": "opencode/deepseek-v4.1-flash-free",
   "default_agent": "plan",
   "update": "notify",
   "formatter": false,
   "agents": {
     "plan": {
+      // "model": "opencode/big-pickle",
+      "model": "opencode/deepseek-v4.1-flash-free#high",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "/home/alphameo/.opencode/plan/*", "effect": "allow" }
       ]
     },
+    "build": {
+      "model": "opencode/big-pickle",
+      // "model": "opencode/deepseek-v4.1-flash-free",
+    },
     "explore": {
+      // "model": "opencode/big-pickle",
+      "model": "opencode/deepseek-v4.1-flash-free#low",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" }
       ]
     },
     "general": {
+      "model": "opencode/deepseek-v4.1-flash-free",
       "permissions": [
         { "action": "subagent", "resource": "*", "effect": "deny" }
       ]

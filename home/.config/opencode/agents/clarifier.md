@@ -1,6 +1,7 @@
 ---
 description: Clarifies vague requests into scoped requirements and acceptance criteria
 mode: subagent
+model: opencode/deepseek-v4.1-flash-free#low
 permissions:
   - action: edit
     resource: "*"

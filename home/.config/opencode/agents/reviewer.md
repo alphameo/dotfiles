@@ -1,6 +1,7 @@
 ---
 description: Reviews changes for correctness, security and missing tests
 mode: subagent
+model: opencode/deepseek-v4.1-flash-free#high
 steps: 8
 permissions:
   - action: edit
