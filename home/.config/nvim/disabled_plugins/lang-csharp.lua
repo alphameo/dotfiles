@@ -1,3 +1,10 @@
+-- Custom filetypes
+vim.filetype.add {
+  extension = {
+    axaml = "xml",
+  },
+}
+
 return {
   {
     "seblyng/roslyn.nvim",

@@ -145,13 +145,6 @@ vim.o.pumblend = 0
 vim.o.winblend = 0
 vim.o.winborder = "none"
 
--- Custom filetypes
-vim.filetype.add {
-  extension = {
-    axaml = "xml",
-  },
-}
-
 -- Finders
 vim.opt.grepprg = "rg --vimgrep --smart-case --hidden"
 vim.opt.grepformat = "%f:%l:%c:%m"
