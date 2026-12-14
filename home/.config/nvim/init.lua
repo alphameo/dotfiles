@@ -1,3 +1,4 @@
+-- vim.cmd "filetype plugin indent on" -- Load settings, mappings, indent per filetype
 require "options"
 require "keymaps"
 require "cmds"

@@ -1,26 +1,9 @@
 -- General
 vim.loader.enable()
 
-vim.g.have_nerd_font = true
-
-vim.o.undofile = true
-vim.o.undodir = os.getenv "HOME" .. "/.vim/undodir"
-
-vim.o.backup = false
-vim.o.writebackup = false
-vim.o.swapfile = false
-
-vim.o.updatetime = 250
-vim.o.lazyredraw = false
-vim.o.synmaxcol = 300
-vim.o.redrawtime = 10000
-vim.o.maxmempattern = 20000
-
-vim.o.timeoutlen = 300
-vim.o.ttimeoutlen = 10
-
-vim.o.autoread = true
-vim.o.autowrite = false
+vim.o.updatetime = 300
+vim.o.timeoutlen = 500
+vim.o.ttimeoutlen = 0
 
 vim.o.mouse = "a"
 
@@ -28,12 +11,27 @@ vim.schedule(function()
   vim.o.clipboard = "unnamedplus" -- Use system clipboard
 end)
 
-vim.o.backspace = "indent,eol,start"
+-- Tools
+vim.o.virtualedit = "block" -- Allow going past the end of line in visual block mode
+vim.o.selection = "inclusive"
+vim.o.inccommand = "split" -- Preview :substitute options
+vim.o.showmatch = true
+vim.o.matchtime = 2
 
-vim.o.encoding = "utf-8"
+-- System
+vim.o.errorbells = false
+vim.o.title = true
 
--- list of candidates for encoding detection
--- vim.o.fileencodings = vim.o.fileencodings .. ",cp1251"
+-- File Editing
+vim.o.backup = false
+vim.o.writebackup = false
+vim.o.swapfile = false
+vim.o.undofile = true
+vim.o.undodir = os.getenv "HOME" .. "/.vim/undodir"
+vim.o.confirm = true
+vim.o.autoread = true
+vim.o.autowrite = false
+vim.o.autochdir = false
 vim.opt.fileencodings = {
   "ucs-bom",
   "utf-8",
@@ -42,28 +40,10 @@ vim.opt.fileencodings = {
   "cp1251",
 }
 
-vim.o.errorbells = false
-
-vim.o.confirm = true
-
-vim.o.autochdir = false
-
-vim.o.selection = "exclusive"
-
-vim.o.hidden = true
-vim.o.modifiable = true
-
-vim.o.spelllang = "ru_ru,en_us"
-vim.o.spell = false
-
-vim.opt.diffopt:append "linematch:60" -- Diff display options
-
-vim.cmd "filetype plugin indent on" -- Load settings, mappings, indent per filetype
-
--- Editing
-vim.o.tabstop = 4
-vim.o.shiftwidth = 4
-vim.o.softtabstop = 4
+-- Indentation
+vim.o.tabstop = 2
+vim.o.shiftwidth = 2
+vim.o.softtabstop = 2
 vim.o.expandtab = true
 vim.o.smartindent = true
 vim.o.autoindent = true
@@ -83,9 +63,9 @@ vim.o.infercase = true
 vim.o.smartcase = true
 vim.o.hlsearch = true
 vim.o.incsearch = true
-vim.o.showmatch = true
 
--- Appearance
+-- UI
+vim.g.have_nerd_font = true
 vim.o.termguicolors = true
 
 vim.o.cursorline = true
@@ -94,24 +74,26 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
 
-vim.o.wrap = false
-vim.o.linebreak = true
-vim.o.foldenable = false
-vim.o.foldmethod = "expr"
-vim.o.foldlevel = 99 -- Start with all opened folds
-
 vim.o.scrolloff = 5
-vim.o.sidescrolloff = 3
+vim.o.sidescrolloff = 4
 
 vim.o.splitkeep = "screen" -- Reduce scroll during window split
 vim.o.splitbelow = true
 vim.o.splitright = true
 
-vim.opt.fillchars = { eob = "$" } -- Character on emty lines at the end of buffer
+vim.o.cmdheight = 0
+vim.o.showmode = true
+vim.o.ruler = true
+vim.o.laststatus = 3
 
+-- Text Appearance
 vim.o.conceallevel = 0
 
+vim.o.wrap = false
+vim.o.linebreak = true
 vim.opt.showbreak = "↳"
+
+vim.opt.list = false -- Show non-printing characters (glyphs)
 local space = "·"
 vim.opt.listchars = {
   space = space,
@@ -125,16 +107,20 @@ vim.opt.listchars = {
   extends = "…",
   precedes = "…",
 }
-vim.opt.list = false -- Show non-printing characters (glyphs)
 
-vim.o.cmdheight = 0
-vim.o.showmode = true
-vim.o.ruler = true
-vim.o.laststatus = 3
+vim.opt.fillchars = {
+  eob = "$", -- Character on emty lines at the end of buffer
+  diff = "/",
+}
 
-vim.o.virtualedit = "block" -- Allow going past the end of line in visual block mode
+-- Folding
+vim.o.foldenable = false
+vim.o.foldmethod = "expr"
+vim.o.foldlevel = 99 -- Start with all opened folds
 
-vim.o.inccommand = "split" -- Preview :substitute options
+-- Spelling
+vim.o.spelllang = "ru_ru,en_us"
+vim.o.spell = false
 
 -- Popup menu
 vim.o.pumborder = "none" -- "bold" | "double" | "none" | "rounded" | "shadow" | "single" | "solid"
@@ -185,12 +171,41 @@ vim.g.netrw_banner = 0 -- hide the top banner
 vim.g.netrw_winsize = 25 -- fix the left split width
 vim.g.netrw_browse_split = 0 -- open files in the previous window
 vim.g.netrw_altfile = 1 -- keep the alternate file correct
+vim.g.netrw_keepdir = 0 -- keep the current directory and the browsing directory synced
+vim.g.netrw_localcopydircmd = "cp -r" -- enable recursive copy of directories
 
 -- UI2
 require("vim._core.ui2").enable {
   enable = true,
   msg = {
-    targets = "msg", -- "cmd" or "msg"
+    targets = {
+      [""] = "msg",
+      empty = "cmd",
+      bufwrite = "msg",
+      confirm = "cmd",
+      emsg = "pager",
+      echo = "msg",
+      echomsg = "msg",
+      echoerr = "pager",
+      completion = "cmd",
+      list_cmd = "pager",
+      lua_error = "pager",
+      lua_print = "msg",
+      progress = "pager",
+      rpc_error = "pager",
+      quickfix = "msg",
+      search_cmd = "cmd",
+      search_count = "cmd",
+      shell_cmd = "pager",
+      shell_err = "pager",
+      shell_out = "pager",
+      shell_ret = "msg",
+      undo = "msg",
+      verbose = "pager",
+      wildlist = "cmd",
+      wmsg = "msg",
+      typed_cmd = "cmd",
+    },
     dialog = { height = 0.5 }, -- Maximum height.
     msg = { height = 0.5 }, -- Maximum height
     pager = { height = 0.5 },

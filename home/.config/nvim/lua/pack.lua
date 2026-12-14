@@ -13,6 +13,7 @@ vim.cmd.packadd "nvim.undotree"
 map({ "n" }, "<leader>u", ":Undotree<CR>", { silent = true, desc = "Undotree" })
 
 vim.cmd.packadd "nvim.difftool"
+vim.opt.diffopt:append "linematch:60"
 map("n", "<leader>DA", ":diffthis<CR>", { silent = true, desc = "Diff Add" })
 map("n", "<leader>DR", ":diffoff<CR>", { silent = true, desc = "Diff Remove" })
 map("n", "<leader>DO", ":diffoff!<CR>", { silent = true, desc = "Diff Off" })
