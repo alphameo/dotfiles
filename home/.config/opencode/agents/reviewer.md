@@ -10,6 +10,15 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: question
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
   - action: subagent
     resource: "*"
     effect: deny
