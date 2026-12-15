@@ -87,11 +87,10 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "directory",
   callback = function()
-    map("n", "h", "<Plug>(nvim-dir-up)", { silent = true, desc = "dir.lua cd .." })
-    map("n", "l", "<Plug>(nvim-dir-open)", { silent = true, desc = "dir.lua split" })
-    map("n", "<C-w>s", "<Plug>(nvim-dir-split)", { silent = true, desc = "dir.lua open split" })
-    map("n", "<C-w>v", "<Plug>(nvim-dir-split)", { silent = true, desc = "dir.lua open vsplit" })
+    map("n", "h", "<Plug>(nvim-dir-up)", { buffer = true, silent = true, desc = "dir.lua cd .." })
+    map("n", "l", "<Plug>(nvim-dir-open)", { buffer = true, silent = true, desc = "dir.lua split" })
+    map("n", "<C-w>s", "<Plug>(nvim-dir-split)", { buffer = true, silent = true, desc = "dir.lua open split" })
+    map("n", "<C-w>v", "<Plug>(nvim-dir-split)", { buffer = true, silent = true, desc = "dir.lua open vsplit" })
   end,
   desc = "Set per mappings for directory filetype",
 })
-
