@@ -2,7 +2,7 @@ return {
   "stevearc/conform.nvim",
   lazy = true,
   event = { "BufReadPost", "BufNewFile" },
-  keys = { { "gQ", mode = { "n", "v" }, desc = "Format" } },
+  keys = { { "grf", mode = { "n", "v" }, desc = "Format" } },
   cmd = { "ConformInfo", "Format" },
   config = function()
     local conform = require "conform"
@@ -102,6 +102,6 @@ return {
 
     vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 
-    vim.keymap.set({ "n", "v" }, "gQ", ":Format<CR>", { silent = true, desc = "Format lines" })
+    vim.keymap.set({ "n", "v" }, "grf", ":Format<CR>", { silent = true, desc = "Format lines" })
   end,
 }
