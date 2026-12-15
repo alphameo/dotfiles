@@ -91,7 +91,7 @@ vim.o.conceallevel = 0
 
 vim.o.wrap = false
 vim.o.linebreak = true
-vim.opt.showbreak = "↳"
+vim.o.showbreak = "↳"
 
 vim.opt.list = false -- Show non-printing characters (glyphs)
 local space = "·"
