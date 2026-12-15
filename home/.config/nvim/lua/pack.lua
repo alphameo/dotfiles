@@ -83,6 +83,82 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
   desc = "Delete directory buffer on exit",
 })
+local ns = vim.api.nvim_create_namespace "my.dir.classify"
+local glyph = {
+  fifo = "|",
+  socket = "=",
+  char = "%",
+  block = "#",
+}
+vim.api.nvim_set_decoration_provider(ns, {
+  on_win = function(_, _, buf)
+    return vim.bo[buf].filetype == "directory"
+  end,
+  on_range = function(_, _, buf, row)
+    local dir = vim.api.nvim_buf_get_name(buf)
+    local name = vim.api.nvim_buf_get_lines(buf, row, row + 1, true)[1]
+    local path = vim.fs.joinpath(dir, (name:gsub("/$", "")))
+    local stat = vim.uv.fs_lstat(path) or {}
+    local exe = stat.type == "file" and bit.band(stat.mode, tonumber("111", 8)) ~= 0
+    local char = glyph[stat.type] or (exe and "*")
+    if char then
+      vim.api.nvim_buf_set_extmark(buf, ns, row, #name, {
+        virt_text = { { char, "Dimmed" } },
+        virt_text_pos = "overlay",
+        ephemeral = true,
+      })
+    end
+    if stat.type == "link" then
+      local target = vim.uv.fs_readlink(path) or "?"
+      vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
+        virt_text = { { "-> " .. target, "Dimmed" } },
+        virt_text_pos = "eol",
+        ephemeral = true,
+      })
+    end
+    return row + 1
+  end,
+})
+
+function _G.directory()
+  if vim.v.virtnum ~= 0 then
+    return "  "
+  end
+
+  local name = vim.api.nvim_buf_get_lines(0, vim.v.lnum - 1, vim.v.lnum, true)[1]
+
+  local icon, icon_color
+  if name:sub(-1) == "/" then
+    icon = ""
+    icon_color = "Directory"
+  else
+    -- use your favorite icon provider.
+    local extension = vim.fs.ext(name)
+    local devicons = require "nvim-web-devicons"
+    icon, icon_color = devicons.get_icon(name, extension)
+    if not icon then
+      icon, icon_color = devicons.get_icon_by_filetype(vim.bo[0].filetype, { default = true })
+    end
+  end
+
+  return table.concat {
+    string.format("%%#%s#", icon_color),
+    icon,
+    " ",
+  }
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "directory",
+  callback = function()
+    vim.opt_local.statuscolumn = "%{%v:lua.directory()%}"
+    vim.opt_local.foldcolumn = "0"
+    vim.opt_local.signcolumn = "yes:1"
+    vim.opt_local.number = false
+    vim.opt_local.relativenumber = false
+  end,
+  desc = "Display icons in statuscolumn for directory filetype",
+})
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "directory",
