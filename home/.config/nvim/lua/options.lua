@@ -171,8 +171,8 @@ require("vim._core.ui2").enable {
   msg = {
     targets = {
       [""] = "msg",
-      empty = "cmd",
       bufwrite = "msg",
+      empty = "cmd",
       confirm = "cmd",
       emsg = "pager",
       echo = "msg",
@@ -182,7 +182,7 @@ require("vim._core.ui2").enable {
       list_cmd = "pager",
       lua_error = "pager",
       lua_print = "msg",
-      progress = "pager",
+      progress = "msg",
       rpc_error = "pager",
       quickfix = "msg",
       search_cmd = "cmd",
@@ -190,13 +190,14 @@ require("vim._core.ui2").enable {
       shell_cmd = "pager",
       shell_err = "pager",
       shell_out = "pager",
-      shell_ret = "msg",
+      shell_ret = "pager",
       undo = "msg",
       verbose = "pager",
       wildlist = "cmd",
       wmsg = "msg",
       typed_cmd = "cmd",
     },
+    -- targets = { [""] = "msg", echo = "msg", search_count = "msg", shell_cmd = "msg", shell_ret = "msg" },
     dialog = { height = 0.5 }, -- Maximum height.
     msg = { height = 0.5 }, -- Maximum height
     pager = { height = 0.5 },
