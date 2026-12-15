@@ -165,15 +165,6 @@ function _G.native_find(text, _)
 end
 vim.opt.findfunc = "v:lua.native_find"
 
--- Netrw
-vim.g.netrw_liststyle = 3 -- tree view
-vim.g.netrw_banner = 0 -- hide the top banner
-vim.g.netrw_winsize = 25 -- fix the left split width
-vim.g.netrw_browse_split = 0 -- open files in the previous window
-vim.g.netrw_altfile = 1 -- keep the alternate file correct
-vim.g.netrw_keepdir = 0 -- keep the current directory and the browsing directory synced
-vim.g.netrw_localcopydircmd = "cp -r" -- enable recursive copy of directories
-
 -- UI2
 require("vim._core.ui2").enable {
   enable = true,

@@ -155,9 +155,10 @@ vim.keymap.set("n", "<leader>.K", function()
   vim.api.nvim_buf_set_lines(buff, 0, -1, false, lines)
 end, { desc = "Inspect Keymapping" })
 
+-- dir.lua
+map("n", "<leader>E", ":edit .<CR>", { silent = true, desc = "Explorer" })
+
 -- Other Features
--- map("n", "<leader>e", ":Lexplore<CR>", { silent = true, desc = "File Tree" }) -- enable if not using external explorer
-map("n", "<leader>E", ":Explore<CR>", { silent = true, desc = "Explorer" })
 
 map({ "n", "v" }, "<Space>", "<Nop>", { silent = true }) -- disable the spacebar key's default behavior
 map("n", "<Esc>", ":nohlsearch<CR>", { silent = true })
