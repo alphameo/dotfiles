@@ -1,3 +1,4 @@
+-- TODO:  if per filetype settings good: remove; else: uncomment
 -- vim.cmd "filetype plugin indent on" -- Load settings, mappings, indent per filetype
 require "options"
 require "keymaps"
