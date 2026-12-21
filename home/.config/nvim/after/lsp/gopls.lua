@@ -21,7 +21,7 @@ return {
       semanticTokens = true,
       newGoFileHeader = true,
       renameMovesSubpackages = true,
-      moveType = true,
+      -- moveType = true, -- NOTE: deprecated
       -- Completion
       usePlaceholders = false,
       completeFunctionCalls = false,
