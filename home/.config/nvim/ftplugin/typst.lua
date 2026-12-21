@@ -1,5 +1,4 @@
-local opt = vim.opt_local
-opt.wrap = true
+vim.opt_local.wrap = true
 
 local map = vim.keymap.set
 map("n", "j", "gj", { buffer = true })
