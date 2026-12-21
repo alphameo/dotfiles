@@ -88,6 +88,19 @@ local setup_trailspace = function()
   end, { desc = "Refactor trim Trailspaces" })
 end
 
+local setup_jump = function()
+  local jump = require "mini.jump"
+  jump.setup {
+    mappings = {
+      forward = "f",
+      backward = "F",
+      forward_till = "t",
+      backward_till = "T",
+      repeat_jump = ";",
+    },
+  }
+end
+
 local setup_jump2d = function()
   local jump = require "mini.jump2d"
   jump.setup {
@@ -499,6 +512,7 @@ return {
     setup_statusline()
     setup_notify()
     setup_trailspace()
+    -- setup_jump()
     setup_jump2d()
     -- setup_snippets()
     -- setup_completion()
