@@ -20,7 +20,7 @@ vim.o.matchtime = 2
 
 -- System
 vim.o.errorbells = false
-vim.o.title = true
+vim.o.title = false
 
 -- File Editing
 vim.o.backup = false
@@ -36,8 +36,8 @@ vim.opt.fileencodings = {
   "ucs-bom",
   "utf-8",
   "default",
-  "latin1",
   "cp1251",
+  "latin1",
 }
 
 -- Indentation
@@ -170,16 +170,17 @@ require("vim._core.ui2").enable {
   enable = true,
   msg = {
     targets = {
+      default = "msg",
       [""] = "msg",
       bufwrite = "msg",
       empty = "cmd",
       confirm = "cmd",
-      emsg = "pager",
+      emsg = "msg",
       echo = "msg",
       echomsg = "msg",
       echoerr = "pager",
       completion = "cmd",
-      list_cmd = "pager",
+      list_cmd = "msg",
       lua_error = "pager",
       lua_print = "msg",
       progress = "msg",
@@ -195,9 +196,8 @@ require("vim._core.ui2").enable {
       verbose = "pager",
       wildlist = "cmd",
       wmsg = "msg",
-      typed_cmd = "cmd",
+      typed_cmd = "msg",
     },
-    -- targets = { [""] = "msg", echo = "msg", search_count = "msg", shell_cmd = "msg", shell_ret = "msg" },
     dialog = { height = 0.5 }, -- Maximum height.
     msg = { height = 0.5 }, -- Maximum height
     pager = { height = 0.5 },
