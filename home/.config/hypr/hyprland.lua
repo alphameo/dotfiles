@@ -508,10 +508,10 @@ hl.bind(mod .. "h", hl.dsp.focus { direction = "left" }, { description = "Focus 
 hl.bind(mod .. "j", hl.dsp.focus { direction = "down" }, { description = "Focus Window Down" })
 hl.bind(mod .. "k", hl.dsp.focus { direction = "up" }, { description = "Focus Window Up" })
 hl.bind(mod .. "l", hl.dsp.focus { direction = "right" }, { description = "Focus Window Right" })
-hl.bind(mod .. "SHIFT + h", hl.dsp.window.move { direction = "left" }, { description = "Move Window Left" })
-hl.bind(mod .. "SHIFT + j", hl.dsp.window.move { direction = "down" }, { description = "Move Window Up" })
-hl.bind(mod .. "SHIFT + k", hl.dsp.window.move { direction = "up" }, { description = "Move Window Up" })
-hl.bind(mod .. "SHIFT + l", hl.dsp.window.move { direction = "right" }, { description = "Move Window Right" })
+hl.bind(mod .. "left", hl.dsp.window.move { direction = "left" }, { description = "Move Window Left" })
+hl.bind(mod .. "down", hl.dsp.window.move { direction = "down" }, { description = "Move Window Up" })
+hl.bind(mod .. "up", hl.dsp.window.move { direction = "up" }, { description = "Move Window Up" })
+hl.bind(mod .. "right", hl.dsp.window.move { direction = "right" }, { description = "Move Window Right" })
 
 local resize = 25
 hl.bind(

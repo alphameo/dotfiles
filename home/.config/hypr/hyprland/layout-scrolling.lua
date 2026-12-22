@@ -23,15 +23,15 @@ hl.unbind(mod .. "h")
 hl.bind(mod .. "l", hl.dsp.layout "focus r", { description = "Focus Window Right" })
 hl.bind(mod .. "h", hl.dsp.layout "focus l", { description = "Focus Window Left" })
 
-hl.unbind(mod .. "SHIFT + h")
+hl.unbind(mod .. "left")
 hl.bind(
-  mod .. "SHIFT + h",
+  mod .. "left",
   hl.dsp.layout "consume_or_expel prev",
   { description = "Exctract/Consume Window from Previous Column" }
 )
-hl.unbind(mod .. "SHIFT + l")
+hl.unbind(mod .. "right")
 hl.bind(
-  mod .. "SHIFT + l",
+  mod .. "right",
   hl.dsp.layout "consume_or_expel next",
   { description = "Exctract/Consume Window from Next Column" }
 )
