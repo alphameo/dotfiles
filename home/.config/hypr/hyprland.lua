@@ -434,8 +434,6 @@ hl.bind(
 hl.bind(mod .. "v", hl.dsp.exec_cmd "~/.scripts/clipboard", { description = "Open Clipboard Manager" })
 hl.bind(mod .. "SHIFT + p", hl.dsp.exec_cmd "~/.scripts/display-manager", { description = "Open Display Manager" })
 
-hl.bind(mod .. "f1", hl.dsp.exec_cmd "~/.scripts/key-cheatsheet", { description = "Open Keybind Cheatsheet" })
-
 hl.bind(mod .. "f", hl.dsp.window.float { action = "toggle" }, { description = "Toggle Float" })
 hl.bind(mod .. "z", hl.dsp.window.pseudo(), { description = "Toggle Zen" })
 hl.bind(
@@ -511,14 +509,11 @@ hl.bind(mod .. "h", hl.dsp.focus { direction = "left" }, { description = "Focus 
 hl.bind(mod .. "j", hl.dsp.focus { direction = "down" }, { description = "Focus Window Down" })
 hl.bind(mod .. "k", hl.dsp.focus { direction = "up" }, { description = "Focus Window Up" })
 hl.bind(mod .. "l", hl.dsp.focus { direction = "right" }, { description = "Focus Window Right" })
-hl.bind(mod .. "left", hl.dsp.window.move { direction = "left" }, { description = "Move Window Left" })
-hl.bind(mod .. "right", hl.dsp.window.move { direction = "right" }, { description = "Move Window Right" })
-hl.bind(mod .. "up", hl.dsp.window.move { direction = "up" }, { description = "Move Window Up" })
-hl.bind(mod .. "down", hl.dsp.window.move { direction = "down" }, { description = "Move Window Up" })
-hl.bind(mod .. "SHIFT + left", hl.dsp.window.swap { direction = "left" }, { description = "Swap Window Left" })
-hl.bind(mod .. "SHIFT + right", hl.dsp.window.swap { direction = "right" }, { description = "Swap Window Right" })
-hl.bind(mod .. "SHIFT + up", hl.dsp.window.swap { direction = "up" }, { description = "Swap Window Up" })
-hl.bind(mod .. "SHIFT + down", hl.dsp.window.swap { direction = "down" }, { description = "Swap Window Down" })
+hl.bind(mod .. "SHIFT + h", hl.dsp.window.move { direction = "left" }, { description = "Move Window Left" })
+hl.bind(mod .. "SHIFT + j", hl.dsp.window.move { direction = "down" }, { description = "Move Window Up" })
+hl.bind(mod .. "SHIFT + k", hl.dsp.window.move { direction = "up" }, { description = "Move Window Up" })
+hl.bind(mod .. "SHIFT + l", hl.dsp.window.move { direction = "right" }, { description = "Move Window Right" })
+
 local resize = 25
 hl.bind(
   mod .. "minus",
