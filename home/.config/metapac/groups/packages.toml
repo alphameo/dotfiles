@@ -108,6 +108,7 @@ packages = [
   "imagemagick",       # image.nvim
   "libtexprintf",      # render-markdown.nvim
   "python-pylatexenc", # render-markdown.nvim
+  "gvfs",              # neo-tree
 
   "zed",
 

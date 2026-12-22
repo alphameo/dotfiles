@@ -1,3 +1,4 @@
+-- system deps: `gvfs`
 return {
   "nvim-neo-tree/neo-tree.nvim",
   dependencies = {
