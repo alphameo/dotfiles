@@ -112,6 +112,7 @@ export KEYTIMEOUT=1
 # \e[5 q: Blinking bar cursor.
 # \e[6 q: Steady bar cursor (non-blinking).# Change cursor shape for different vi modes.
 
+# NOTE: fixes cursorshape in visual-mode for beam cursor
 # Register this functions as a ZLE (Zsh Line Editor) widget
 function zle-keymap-select zle-line-init zle-line-finish
 {
