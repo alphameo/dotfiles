@@ -147,6 +147,12 @@ bindkey '^[[107;6u' kill-whole-line    # ctrl+shift+k
 bindkey '^[[1;5D' backward-word        # ctrl+left
 bindkey '^[[1;5C' forward-word         # ctrl+right
 
+# NOTE: fixes the default behavior (deleting only characters that was typed after last entering INSERT mode)
+bindkey -v '^?' backward-delete-char   # backspace
+bindkey -v '^H' backward-delete-char   # ctrl+h
+bindkey -v '^W' backward-kill-word     # ctrl+w
+bindkey -v '^U' backward-kill-line     # ctrl+u
+
 
 
 ### Added by Zinit's installer
