@@ -1,0 +1,7 @@
+{
+  "hideHud": true,
+  "keyMappings": "unmapAll\n\nmap i enterInsertMode\nmap v enterVisualMode\nmap V enterVisualLineMode\n\nmap gi focusInput\n\nmap f LinkHints.activateMode\nmap F LinkHints.activateModeToOpenInNewTab\n\nmap gf nextFrame\n\nmap m Marks.activateCreateMode\nmap ` Marks.activateGotoMode\n\nmap j scrollDown\nmap h scrollLeft\nmap l scrollRight\nmap k scrollUp\nmap <c-d> scrollPageDown\nmap <c-u> scrollPageUp\nmap G scrollToBottom\nmap gg scrollToTop\n\nmap <space>ff Vomnibar.activate\nmap <space>fF Vomnibar.activateInNewTab\nmap <space>fb Vomnibar.activateBookmarks\nmap <space>fB Vomnibar.activateBookmarksInNewTab\nmap <space>ft Vomnibar.activateTabSelection\nmap ge Vomnibar.activateEditUrl\n\nmap / enterFindMode\nmap n performFind\nmap N performBackwardsFind\n\n#map <c-i> goBack\n#map <c-o> goForward\n\nmap <c-9> moveTabLeft\nmap <c-0> moveTabRight\nmap <c-]> nextTab\nmap <c-[> previousTab\nmap <a-backspace> visitPreviousTab\nmap u restoreTab\n\nmap <c-equals> zoomIn\nmap <c-minus> zoomOut\n#map <c-backspace> zoomReset\n\nmap ? showHelp",
+  "newTabDestination": "browserNewTabPage",
+  "regexFindMode": true,
+  "settingsVersion": "2.4.2"
+}
