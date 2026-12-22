@@ -1,16 +1,16 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "bebf713"
+rev = "67cefda"
 hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "bebf713"
+rev = "67cefda"
 hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:mount"
-rev = "bebf713"
+rev = "67cefda"
 hash = "87c6735e90fec4b6d8aca02451dde8a6"
 
 [[plugin.deps]]
@@ -30,8 +30,8 @@ hash = "edd449b02a169bd8fee052be96a31823"
 
 [[plugin.deps]]
 use = "Rolv-Apneseth/starship"
-rev = "ea92cf4"
-hash = "9776f378459072b6c2875eae5addc49d"
+rev = "db3526e"
+hash = "31bd1e023226858a6dbb683b54eff1ba"
 
 [[plugin.deps]]
 use = "ndtoan96/ouch"
@@ -50,5 +50,5 @@ hash = "da4534745930e827a44d4585bbd965eb"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "38c08d8"
+rev = "4c8d706"
 hash = "57d33c9c6107017bf8afc8df186356c5"
