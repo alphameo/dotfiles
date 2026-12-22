@@ -161,7 +161,12 @@ map("n", "<leader>E", ":edit .<CR>", { silent = true, desc = "Explorer" })
 -- Other Features
 
 map({ "n", "v" }, "<Space>", "<Nop>", { silent = true }) -- disable the spacebar key's default behavior
-map("n", "<Esc>", ":nohlsearch<CR>", { silent = true })
+map("n", "<Esc>", function()
+  local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+
+  vim.cmd "nohlsearch"
+end, { silent = true })
 
 map("n", "<leader>..", function()
   vim.cmd "e $MYVIMRC | cd %:p:h"
