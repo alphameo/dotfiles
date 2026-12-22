@@ -170,3 +170,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
   desc = "Set per mappings for directory filetype",
 })
+
+-- Auto nohlsearch
+vim.cmd.packadd "nohlsearch"
+-- NOTE: check `vim.o.updatetime`

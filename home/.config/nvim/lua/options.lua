@@ -1,7 +1,7 @@
 -- General
 vim.loader.enable()
 
-vim.o.updatetime = 300
+vim.o.updatetime = 4000
 vim.o.timeoutlen = 500
 vim.o.ttimeoutlen = 0
 
