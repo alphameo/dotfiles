@@ -24,8 +24,8 @@ map("n", "<C-p>", ":bprev<CR>", { silent = true, desc = "Previous Buffer" })
 map("n", "<C-Backspace>", "<C-^>", { silent = true, desc = "Switch to last buffer" })
 map("n", "<C-q>", ":bdelete<CR>", { silent = true, desc = "Close Buffer" })
 
-map("n", "]T", ":tabnext<CR>", { silent = true, desc = "Next Tab" })
-map("n", "[T", ":tabprev<CR>", { silent = true, desc = "Previous Tab" })
+map("n", "]t", ":tabnext<CR>", { silent = true, desc = "Next Tab" })
+map("n", "[t", ":tabprev<CR>", { silent = true, desc = "Previous Tab" })
 
 -- Windows
 map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
