@@ -42,7 +42,7 @@ function run {
         execute "$HOME/.config/rofi/scripts/ui_manager.sh open"
     elif [[ $INP == $UPDATE_MANAGER ]]; then
         execute "$HOME/.config/rofi/scripts/update_manager.sh open"
-    elif [[ $INP = $CONFIG_LXQT ]]; then
+    elif [[ $INP == $CONFIG_LXQT ]]; then
         execute "lxqt-config"
     elif [[ $INP == $WALLPAPER_MNGR ]]; then
         execute "$HOME/.config/rofi/scripts/wallpaper_manager.sh open"
