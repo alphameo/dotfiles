@@ -8,7 +8,7 @@ QT5_UI=$ICON"QT5 UI (qt5ct)"
 QT6_UI=$ICON"QT6 UI (qt6ct)"
 
 function execute {
-    coproc (eval "$1")
+    nohup bash -c "$1" >/dev/null 2>&1 </dev/null &
     exit 0
 }
 
@@ -35,7 +35,9 @@ function run {
 }
 
 if [[ $1 == "open" ]]; then
-    rofi -show " 󰉼 " -modes " 󰉼 :~/.config/rofi/scripts/ui_manager.sh"
+    selection=$(~/.scripts/dmenus/ui_manager.sh | ~/.scripts/dmenu -p " 󰉼 ")
+
+    [[ -n "$selection" ]] && run "$selection"
 else
-    run $@
+    run "$@"
 fi

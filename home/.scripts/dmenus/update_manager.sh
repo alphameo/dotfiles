@@ -8,7 +8,7 @@ PACKAGES=$ICON"packages"
 ZSH_ZINIT=$ICON"zsh zinit"
 
 function run_in_term {
-    coproc ($TERMINAL --hold zsh -c "$@")
+    nohup "$TERMINAL" --hold zsh -c "$@" >/dev/null 2>&1 </dev/null &
     exit 0
 }
 
@@ -60,7 +60,9 @@ function run {
 }
 
 if [[ $1 == "open" ]]; then
-    rofi -show " 󰚰 " -modes " 󰚰 :~/.config/rofi/scripts/update_manager.sh"
+    selection=$(~/.scripts/dmenus/update_manager.sh | ~/.scripts/dmenu -p " 󰚰 ")
+
+    [[ -n "$selection" ]] && run "$selection"
 else
-    run $@
+    run "$@"
 fi

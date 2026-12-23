@@ -13,19 +13,19 @@ TASK_MNGR="󰙭 System Monitor"
 INFO=" System Info (fastfetch)"
 
 function execute {
-    coproc (eval "$1")
+    nohup bash -c "$1" >/dev/null 2>&1 </dev/null &
     exit 0
 }
 
 function open_in_term {
-    coproc ($TERMINAL --hold "$@")
+    nohup "$TERMINAL" --hold "$@" >/dev/null 2>&1 </dev/null &
     exit 0
 }
 
 function run {
     INP="$@"
     if [[ $INP == $DOTFILES_MNGR ]]; then
-        execute "$HOME/.config/rofi/scripts/dotfiles_manager.sh open"
+        execute "$HOME/.scripts/dmenus/dotfiles_manager.sh open"
     elif [[ $INP == $NETWORK ]]; then
         execute "$HOME/.scripts/network-manager"
     elif [[ $INP == $BLUETOOTH ]]; then
@@ -39,13 +39,13 @@ function run {
     elif [[ $INP == $INFO ]]; then
         open_in_term "fastfetch" "--config" "$HOME/.config/fastfetch/full.jsonc"
     elif [[ $INP == $UI_MNGR ]]; then
-        execute "$HOME/.config/rofi/scripts/ui_manager.sh open"
+        execute "$HOME/.scripts/dmenus/ui_manager.sh open"
     elif [[ $INP == $UPDATE_MANAGER ]]; then
-        execute "$HOME/.config/rofi/scripts/update_manager.sh open"
+        execute "$HOME/.scripts/dmenus/update_manager.sh open"
     elif [[ $INP == $CONFIG_LXQT ]]; then
         execute "lxqt-config"
     elif [[ $INP == $WALLPAPER_MNGR ]]; then
-        execute "$HOME/.config/rofi/scripts/wallpaper_manager.sh open"
+        execute "$HOME/.scripts/wallpaper-manager"
     else
         echo $DOTFILES_MNGR
         echo $NETWORK
@@ -62,8 +62,10 @@ function run {
     fi
 }
 
-if [[ $1 == "open" ]]; then
-    rofi -show "  " -modes "  :~/.config/rofi/scripts/settings.sh"
+if [[ "$1" == "open" ]]; then
+    selection=$(~/.scripts/dmenus/settings.sh | ~/.scripts/dmenu -p "  ")
+
+    [[ -n "$selection" ]] && run "$selection"
 else
-    run $@
+    run "$@"
 fi

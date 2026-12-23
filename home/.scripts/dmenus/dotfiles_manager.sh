@@ -32,7 +32,9 @@ function run {
 }
 
 if [[ $1 == "open" ]]; then
-    rofi -show "  " -modes "  :~/.config/rofi/scripts/dotfiles_manager.sh"
+    selection=$(~/.scripts/dmenus/dotfiles_manager.sh | ~/.scripts/dmenu -p "  ")
+
+    [[ -n "$selection" ]] && run "$selection"
 else
-    run $@
+    run "$@"
 fi

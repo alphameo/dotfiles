@@ -4,7 +4,7 @@ PICKER=" Pick Wallpaper (waypaper)"
 RESET=" Reset Wallpaper"
 
 function execute {
-	coproc (eval "$1")
+	nohup bash -c "$1" >/dev/null 2>&1 </dev/null &
 	exit 0
 }
 
@@ -22,7 +22,9 @@ function run {
 }
 
 if [[ $1 == "open" ]]; then
-	rofi -show " 󰸉 " -modes " 󰸉 :~/.config/rofi/scripts/wallpaper_manager.sh"
+	selection=$(~/.scripts/dmenus/wallpaper_manager.sh | ~/.scripts/dmenu -p " 󰸉 ")
+
+	[[ -n "$selection" ]] && run "$selection"
 else
-	run $@
+	run "$@"
 fi
