@@ -403,6 +403,7 @@ hl.bind(mod .. "b", hl.dsp.exec_cmd "$BROWSER", { description = "Open Browser" }
 hl.bind(mod .. "e", hl.dsp.exec_cmd "~/.scripts/explorer", { description = "Open File Explorer" })
 hl.bind(mod .. "r", hl.dsp.exec_cmd "~/.scripts/launcher", { description = "Open Launcher" })
 hl.bind(mod .. "i", hl.dsp.exec_cmd "~/.scripts/settings", { description = "Open Settings" })
+hl.bind(mod .. "CTRL + i", hl.dsp.exec_cmd "~/.scripts/dmenus/settings.sh open", { description = "Open Settings Menu" })
 
 -- Utility
 hl.bind(
