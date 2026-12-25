@@ -3,6 +3,7 @@ return {
   settings = {
     ["harper-ls"] = {
       linters = {
+        -- https://writewithharper.com/docs/rules
         SpellCheck = true,
         SpelledNumbers = false,
         AnA = true,
