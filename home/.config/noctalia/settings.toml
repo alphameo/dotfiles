@@ -260,6 +260,8 @@ polkit_agent = true
 polkit_colorize_icons = false
 popup_borders = true
 screen_time_colorize_icons = false
+settings_show_advanced = true
+settings_window_translucent = false
 
     [shell.launcher]
     app_grid = false
