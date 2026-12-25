@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "vk.com",
+        "yandex.ru",
+        "yandex.net",
+        "reddit.com",
+        "github.com",
+        "edu.vsu.ru",
+        "telegram.org",
+        "archlinux.org",
+        ".рф",
+        ".su",
+        ".ru"
+      ],
+      "outbound": "direct"
+    }
+  ]
+}

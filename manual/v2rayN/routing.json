@@ -1,0 +1,38 @@
+[
+  {
+    "outboundTag": "direct",
+    "domain": [
+      "domain:vk.com",
+      "domain:vk.company",
+      "domain:vk.ru",
+      "domain:yandex.ru",
+      "domain:yandex.net",
+      "domain:ya.ru",
+      "domain:yastatic.net",
+      "domain:yandexcloud.net",
+      "domain:reddit.com",
+      "domain:github.com",
+      "domain:edu.vsu.ru",
+      "domain:archlinux.org",
+      "domain:habr.com",
+      "domain:generationx5.tech",
+      "domain:static.tildacdn.com",
+      "domain:severstal.com",
+      "regexp:.*\\.\u0440\u0444$",
+      "regexp:.*\\.su$",
+      "regexp:.*\\.ru$",
+      "regexp:.*\\.severstal\\.*",
+      "geoip:private"
+    ],
+    "enabled": true,
+    "remarks": "direct"
+  },
+  {
+    "outboundTag": "proxy",
+    "domain": [
+      "regexp:.*"
+    ],
+    "enabled": true,
+    "remarks": "proxy"
+  }
+]
