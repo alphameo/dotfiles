@@ -1,7 +1,7 @@
 -- https://writewithharper.com/docs/integrations/language-server#Configuration
 return {
   settings = {
-    ["harper_ls"] = {
+    ["harper-ls"] = {
       linters = {
         SpellCheck = true,
         SpelledNumbers = false,
@@ -13,6 +13,7 @@ return {
         RepeatedWords = true,
         Spaces = true,
         CorrectNumberSuffix = true,
+        Dashes = false,
       },
       markdown = {
         IgnoreLinkTitle = true,
