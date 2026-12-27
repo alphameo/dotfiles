@@ -6,6 +6,7 @@ vim.o.timeoutlen = 500
 vim.o.ttimeoutlen = 0
 
 vim.o.mouse = "a"
+vim.o.mousescroll = 'ver:1,hor:1'
 
 vim.schedule(function()
   vim.o.clipboard = "unnamedplus" -- Use system clipboard
@@ -48,6 +49,7 @@ vim.o.expandtab = true
 vim.o.smartindent = true
 vim.o.autoindent = true
 vim.o.breakindent = true
+vim.o.textwidth = 100
 
 -- Completion
 vim.o.autocomplete = false
@@ -84,12 +86,13 @@ vim.o.splitright = true
 vim.o.cmdheight = 0
 vim.o.showmode = true
 vim.o.ruler = true
-vim.o.laststatus = 3
+vim.o.laststatus = 0
 
 -- Text Appearance
 vim.o.conceallevel = 0
 
 vim.o.wrap = false
+vim.o.smoothscroll = true
 vim.o.linebreak = true
 vim.o.showbreak = "↳"
 
