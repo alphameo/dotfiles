@@ -96,7 +96,7 @@ hl.config {
     gaps_in = 1,
     gaps_out = 2,
 
-    border_size = 1,
+    border_size = 2,
 
     col = {
       active_border = theme.color_border,
