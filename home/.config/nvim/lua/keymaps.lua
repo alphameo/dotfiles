@@ -142,6 +142,10 @@ map("i", "<Tab>", function()
   vim.api.nvim_feedkeys(key, "n", false)
 end, { desc = "Accept Completion" })
 
+vim.keymap.set("i", "<CR>", function()
+  return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<CR>"
+end, { expr = true, desc = "Don't accept autocompletes when trying to enter a new line" })
+
 -- Notifications
 map("n", "<leader>nm", ":messages<CR>", { silent = true, desc = "Notifications Messages" })
 map("n", "<leader>no", "g<", { silent = true, desc = "Notifications Last Output" })
@@ -172,3 +176,6 @@ map("n", "<leader>..", function()
   vim.cmd "e $MYVIMRC | cd %:p:h"
   vim.notify("Current working directory: " .. vim.fn.getcwd())
 end, { silent = true, desc = "Open nvim config" })
+
+vim.keymap.set("n", "n", "nzz", { desc = "Centered cursor while jumping next" })
+vim.keymap.set("n", "N", "Nzz", { desc = "Centered cursor while jumping prev" })
