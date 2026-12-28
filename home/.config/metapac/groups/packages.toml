@@ -64,6 +64,7 @@ packages = [
   "nix",
 
   "wine",
+  "bottles",
 
   "stow",
 
