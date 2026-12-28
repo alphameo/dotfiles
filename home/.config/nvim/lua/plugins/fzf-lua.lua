@@ -52,8 +52,14 @@ return {
         },
       },
       grep = {
-        grep_opts = "--dereference-recursive --binary-files=without-match --line-number --recursive --color=auto --perl-regexp -e",
-        rg_opts = "--follow --no-ignore --column --line-number --no-heading --color=always --smart-case --max-columns=4096 -e",
+        grep_opts = "--dereference-recursive --binary-files=without-match "
+          .. "--line-number --recursive --color=auto --perl-regexp "
+          .. "-g '!node_modules/' -g '!dist/' -g '!*.lock' -g '!.git/' "
+          .. "-e",
+        rg_opts = "--follow --no-ignore --column --line-number --no-heading "
+          .. "--color=always --smart-case --max-columns=4096 "
+          .. "-g '!node_modules/' -g '!dist/' -g '!*.lock' -g '!.git/' "
+          .. "-e",
         hidden = true,
       },
       files = {
