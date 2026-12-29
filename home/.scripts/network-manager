@@ -1,4 +1,4 @@
 #!/bin/bash
 
 # networkmanager_dmenu
-$TERMINAL nm-tui
+$TERMINAL lazynet

@@ -18,5 +18,4 @@ icons {
 }
 logging {
     level "warn"
-    file_path "~/.local/state/nm-tui/nm-tui.log"
 }
