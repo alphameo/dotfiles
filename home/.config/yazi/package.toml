@@ -50,5 +50,5 @@ hash = "da4534745930e827a44d4585bbd965eb"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "4c8d706"
+rev = "875233e"
 hash = "57d33c9c6107017bf8afc8df186356c5"
