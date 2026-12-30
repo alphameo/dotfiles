@@ -2,106 +2,145 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/deepseek-v4.1-flash-free",
   "default_agent": "plan",
+  "share": "disabled",
   "update": "notify",
   "formatter": false,
+
+  // NOTE: First lines in each permission block shows defaults
+  // https://opencode.ai/docs/permissions/#defaults
   "agents": {
+    "build": {
+      "model": "opencode/deepseek-v4.1-flash-free#high",
+      "permissions": [
+        // { "action": "*", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*.env", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.example", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "allow" }
+      ]
+    },
     "plan": {
       "model": "opencode/deepseek-v4.1-flash-free#high",
       "permissions": [
+        // { "action": "*", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*.env", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.example", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "~/.opencode/plan/*", "effect": "allow" },
+
         { "action": "external_directory", "resource": "~/.opencode/plan/*", "effect": "allow" },
-      ]
-    },
-    "build": { "model": "opencode/big-pickle" },
-    "explore": {
-      "model": "opencode/deepseek-v4.1-flash-free#low",
-      "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
-        { "action": "execute", "resource": "*", "effect": "deny" },
-        { "action": "question", "resource": "*", "effect": "deny" },
-        { "action": "skill", "resource": "*", "effect": "deny" }
+        { "action": "subagent", "resource": "explore", "effect": "allow" }
       ]
     },
     "general": {
       "model": "opencode/deepseek-v4.1-flash-free",
       "permissions": [
+        // { "action": "*", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*.env", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.example", "effect": "allow" },
         { "action": "question", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" }
       ]
+    },
+    "explore": {
+      "model": "opencode/deepseek-v4.1-flash-free#low",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        // { "action": "shell", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*.env", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        // { "action": "webfetch", "resource": "*", "effect": "allow" },
+        // { "action": "websearch", "resource": "*", "effect": "allow" },
+        // { "action": "external_directory", "resource": "*", "effect": "allow" },
+
+        { "action": "context7_query-docs", "resource": "*", "effect": "allow" },
+        { "action": "context7_resolve-library-id", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "title": {
+      "model": "opencode/deepseek-v4.1-flash-free#low",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "summary": {
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "compaction": {
+      "permissions": [
+        // { "action": "*", "resource": "*", "effect": "allow" },
+        // { "action": "read", "resource": "*.env", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        // { "action": "read", "resource": "*.env.example", "effect": "allow" },
+      ]
     }
   },
+
   "watcher": {
     "ignore": [
-      // Dependencies and build output
-      "node_modules/**",
       "**/node_modules/**",
-      "vendor/**",
       "**/vendor/**",
-      "dist/**",
       "**/dist/**",
-      "build/**",
       "**/build/**",
-      "coverage/**",
+      "**/target/**",
       "**/coverage/**",
-      ".next/**",
       "**/.next/**",
-      // VCS, caches and virtual environments
-      ".git/**",
       "**/.git/**",
-      "__pycache__/**",
       "**/__pycache__/**",
-      ".venv/**",
       "**/.venv/**",
-      ".cache/**",
-      "**/.cache/**",
-      ".pytest_cache/**",
+      "**/.tox/**",
+      "**/.mypy_cache/**",
       "**/.pytest_cache/**",
-      ".ruff_cache/**",
       "**/.ruff_cache/**",
+      "**/.gradle/**",
+      "**/.direnv/**",
+      "**/.cache/**"
     ]
   },
+
   "permissions": [
-    { "action": "*", "resource": "*", "effect": "ask" },
-
-    { "action": "question", "resource": "*", "effect": "allow" },
-    { "action": "execute", "resource": "*", "effect": "allow" },
-    { "action": "read", "resource": "*", "effect": "allow" },
-    { "action": "glob", "resource": "*", "effect": "allow" },
-    { "action": "grep", "resource": "*", "effect": "allow" },
-    { "action": "skill", "resource": "*", "effect": "allow" },
-    { "action": "subagent", "resource": "*", "effect": "allow" },
-    { "action": "websearch", "resource": "*", "effect": "allow" },
-    { "action": "webfetch", "resource": "*", "effect": "allow" },
-
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/go/pkg/mod/*", "effect": "allow" },
 
-    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "https://opencode.ai", "effect": "allow" },
+    { "action": "webfetch", "resource": "https://opencode.ai/*", "effect": "allow" },
+    { "action": "webfetch", "resource": "https://pkg.go.dev", "effect": "allow" },
+    { "action": "webfetch", "resource": "https://pkg.go.dev/*", "effect": "allow" },
+
     { "action": "edit", "resource": "*.git/*", "effect": "ask" },
     { "action": "edit", "resource": "*.config/opencode/*", "effect": "ask" },
     { "action": "edit", "resource": "*opencode.json*", "effect": "ask" },
+    { "action": "edit", "resource": "*.opencode/*", "effect": "ask" },
+    { "action": "edit", "resource": "*AGENTS.md", "effect": "ask" },
+    { "action": "edit", "resource": "*CLAUDE.md", "effect": "ask" },
+    { "action": "edit", "resource": "~/go/pkg/mod/*", "effect": "deny" },
 
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *--f*", "effect": "ask" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "du *--f*", "effect": "ask" },
+    { "action": "shell", "resource": "df *", "effect": "allow" },
+    { "action": "shell", "resource": "stat *", "effect": "allow" },
     { "action": "shell", "resource": "pwd *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
-    { "action": "shell", "resource": "whoami *", "effect": "allow" },
-    { "action": "shell", "resource": "date *", "effect": "allow" },
-    { "action": "shell", "resource": "uname *", "effect": "allow" },
-    { "action": "shell", "resource": "id *", "effect": "allow" },
-    { "action": "shell", "resource": "ps *", "effect": "allow" },
-    { "action": "shell", "resource": "df *", "effect": "allow" },
-    { "action": "shell", "resource": "du *", "effect": "allow" },
-    { "action": "shell", "resource": "file *", "effect": "allow" },
-    { "action": "shell", "resource": "stat *", "effect": "allow" },
     { "action": "shell", "resource": "type *", "effect": "allow" },
-    { "action": "shell", "resource": "true *", "effect": "allow" },
-    { "action": "shell", "resource": "false *", "effect": "allow" },
-    { "action": "shell", "resource": "rm *", "effect": "ask" },
-    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "whoami *", "effect": "allow" },
+    { "action": "shell", "resource": "id *", "effect": "allow" },
+    { "action": "shell", "resource": "uname *", "effect": "allow" },
+    { "action": "shell", "resource": "date", "effect": "allow" },
+    { "action": "shell", "resource": "date +*", "effect": "allow" },
+    { "action": "shell", "resource": "ps", "effect": "allow" },
+    { "action": "shell", "resource": "ps aux", "effect": "allow" },
+    { "action": "shell", "resource": "ps -ef", "effect": "allow" },
+
     { "action": "shell", "resource": "git log *", "effect": "allow" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
@@ -111,64 +150,76 @@
     { "action": "shell", "resource": "git tag --list *", "effect": "allow" },
     { "action": "shell", "resource": "git branch -l *", "effect": "allow" },
     { "action": "shell", "resource": "git branch --list *", "effect": "allow" },
-    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git *--output*", "effect": "ask" },
+    { "action": "shell", "resource": "git *--no-index*", "effect": "ask" },
+    { "action": "shell", "resource": "git diff */dev/null*", "effect": "ask" },
+    { "action": "shell", "resource": "git *.env*", "effect": "ask" },
 
-    { "action": "context7_query-docs", "resource": "*", "effect": "allow" },
-    { "action": "context7_resolve-library-id", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "go list *", "effect": "allow" },
+    { "action": "shell", "resource": "go vet *", "effect": "allow" },
+    { "action": "shell", "resource": "go *-toolexec*", "effect": "ask" },
+    { "action": "shell", "resource": "go *-vettool*", "effect": "ask" },
+    { "action": "shell", "resource": "go *-mod=mod*", "effect": "ask" },
+    { "action": "shell", "resource": "go *-mod mod*", "effect": "ask" },
+    { "action": "shell", "resource": "golangci-lint run *", "effect": "allow" },
+    { "action": "shell", "resource": "golangci-lint run *--fix*", "effect": "ask" }
   ],
 
   "policies": [
-    // Credentials
     { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.env.example", "effect": "allow" },
+    { "action": "tool.use", "resource": "read:*.envrc", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.p12", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.pfx", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.ssh/*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.aws/*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.kube/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.gnupg/*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.netrc", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.git-credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.config/gh/hosts.yml", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.local/share/opencode/auth*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*id_rsa", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*id_ecdsa", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*id_ed25519", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.tfstate*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.tfvars", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.npmrc", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.pypirc", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.docker/config.json", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.gnupg/*", "effect": "deny" },
 
     { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.env.example", "effect": "allow" },
+    { "action": "tool.use", "resource": "edit:*.envrc", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.p12", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.pfx", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.ssh/*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.aws/*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.kube/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.gnupg/*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.netrc", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.git-credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.config/gh/hosts.yml", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.local/share/opencode/auth*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*id_rsa", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*id_ecdsa", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*id_ed25519", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.tfstate*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.tfvars", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.npmrc", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.pypirc", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.docker/config.json", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.gnupg/*", "effect": "deny" },
 
     { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:doas *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:su *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:pkexec *", "effect": "deny" },
-
-    // Tools with dedicated permission-aware alternatives
-    { "action": "tool.use", "resource": "shell:rg *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:fd *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:jq *", "effect": "deny" },
-
-    { "action": "tool.use", "resource": "shell:*rm -rf /", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*rm -Rf /", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*rm -fr /", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*rm -fR /", "effect": "deny" },
 
     { "action": "tool.use", "resource": "shell:git clean *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git reset --hard*", "effect": "deny" },
@@ -177,17 +228,18 @@
     { "action": "tool.use", "resource": "shell:git checkout -f*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git switch -f*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git switch --discard-changes*", "effect": "deny" },
-
     { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git -c* push*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git -C* push*", "effect": "deny" },
 
     { "action": "tool.use", "resource": "shell:kubectl delete *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:kubectl * delete *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:kubectl *secret*", "effect": "deny" }
   ],
+
   "mcp": {
     "servers": {
       "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" }
     }
-  },
+  }
 }
