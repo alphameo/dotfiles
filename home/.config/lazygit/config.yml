@@ -9,6 +9,7 @@ gui:
   nerdFontsVersion: "3"
   showFileIcons: true
   filterMode: fuzzy
+  separateStagedAndUnstagedFiles: false
 git:
   diffRenderers:
     - colorArg: always
